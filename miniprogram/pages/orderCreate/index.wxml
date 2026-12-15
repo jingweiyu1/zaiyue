@@ -1,0 +1,141 @@
+<view class="page">
+  <view class="switch-card">
+    <view
+      class="switch-item {{activeTab === 'declare' ? 'active' : ''}}"
+      data-tab="declare"
+      bindtap="switchTab"
+    >
+      申报包裹
+    </view>
+    <view
+      class="switch-item {{activeTab === 'ship' ? 'active' : ''}}"
+      data-tab="ship"
+      bindtap="switchTab"
+    >
+      寄送订单
+    </view>
+  </view>
+
+  <view wx:if="{{activeTab === 'declare'}}">
+    <view class="card package-card" wx:for="{{packages}}" wx:key="index">
+      <view class="pkg-header">
+        <view class="pkg-title">包裹 {{index + 1}}</view>
+        <view class="pkg-delete" wx:if="{{packages.length > 1}}" data-index="{{index}}" bindtap="removePackage">删除</view>
+      </view>
+
+      <view class="form-row">
+        <view class="label">寄送国家</view>
+        <picker mode="selector" range="{{countries}}" data-index="{{index}}" data-field="shipCountry" data-options="countries" bindchange="onPickerChange">
+          <view class="picker-value {{item.shipCountry ? '' : 'placeholder'}}">{{item.shipCountry || '请选择寄送国家'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <view class="label">寄往仓库</view>
+        <picker mode="selector" range="{{warehouses}}" data-index="{{index}}" data-field="targetWarehouse" data-options="warehouses" bindchange="onPickerChange">
+          <view class="picker-value {{item.targetWarehouse ? '' : 'placeholder'}}">{{item.targetWarehouse || '请选择仓库'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <view class="label">快递名称</view>
+        <picker mode="selector" range="{{couriers}}" data-index="{{index}}" data-field="courierName" data-options="couriers" bindchange="onPickerChange">
+          <view class="picker-value {{item.courierName ? '' : 'placeholder'}}">{{item.courierName || '请选择快递名称'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <view class="label">快递单号</view>
+        <view class="tracking-line">
+          <input class="line-input" placeholder="请输入快递单号" value="{{item.trackingNo}}" data-index="{{index}}" data-field="trackingNo" bindinput="onFieldInput" />
+          <view class="scan-btn" data-index="{{index}}" bindtap="scanTracking">扫码</view>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <view class="label">物品名称</view>
+        <input class="line-input" placeholder="请输入物品名称" value="{{item.itemName}}" data-index="{{index}}" data-field="itemName" bindinput="onFieldInput" />
+      </view>
+
+      <view class="form-row">
+        <view class="label">物品价值(¥)</view>
+        <input class="line-input" type="digit" placeholder="请输入物品价值" value="{{item.itemValue}}" data-index="{{index}}" data-field="itemValue" bindinput="onFieldInput" />
+      </view>
+
+      <view class="form-row">
+        <view class="label">商品类型</view>
+        <picker mode="selector" range="{{productTypes}}" data-index="{{index}}" data-field="productType" data-options="productTypes" bindchange="onPickerChange">
+          <view class="picker-value {{item.productType ? '' : 'placeholder'}}">{{item.productType || '请选择商品类型'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <view class="label">商品属性</view>
+        <picker mode="selector" range="{{itemAttrs}}" data-index="{{index}}" data-field="itemAttr" data-options="itemAttrs" bindchange="onPickerChange">
+          <view class="picker-value {{item.itemAttr ? '' : 'placeholder'}}">{{item.itemAttr || '请选择商品属性'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-row">
+        <view class="label">商品数量</view>
+        <view class="qty-line">
+          <view class="qty-btn" data-index="{{index}}" data-step="-1" bindtap="changeQuantity">-</view>
+          <view class="qty-val">{{item.quantity}}</view>
+          <view class="qty-btn plus" data-index="{{index}}" data-step="1" bindtap="changeQuantity">+</view>
+        </view>
+      </view>
+
+      <view class="form-row">
+        <view class="label">商品备注</view>
+        <input class="line-input" placeholder="可填写颜色尺码等信息" value="{{item.remark}}" data-index="{{index}}" data-field="remark" bindinput="onFieldInput" />
+      </view>
+    </view>
+
+    <view class="add-btn" bindtap="addPackage">再添加一个包裹</view>
+    <button class="submit-btn" bindtap="submitDeclaration">提交申报</button>
+  </view>
+
+  <view wx:if="{{activeTab === 'ship'}}" class="card reserve-card">
+    <view class="title">寄送订单（预留）</view>
+    <view class="tip">此区域将用于接入支付系统、寄送订单信息及后续订单处理流程。</view>
+  </view>
+
+  <view class="confirm-mask" wx:if="{{showConfirm}}">
+    <view class="confirm-dialog">
+      <view class="confirm-head">
+        <view class="confirm-title">确认申报信息</view>
+        <view class="confirm-close" bindtap="closeConfirm">✕</view>
+      </view>
+
+      <scroll-view class="confirm-body" scroll-y>
+        <view class="confirm-package" wx:for="{{packages}}" wx:key="index">
+          <view class="confirm-package-title">包裹 {{index + 1}}</view>
+          <view class="confirm-line">寄送国家：{{item.shipCountry}}</view>
+          <view class="confirm-line">寄往仓库：{{item.targetWarehouse}}</view>
+          <view class="confirm-line">快递名称：{{item.courierName}}</view>
+          <view class="confirm-line">快递单号：{{item.trackingNo}}</view>
+          <view class="confirm-line">物品名称：{{item.itemName}}</view>
+          <view class="confirm-line">物品价值：{{item.itemValue}}</view>
+          <view class="confirm-line">商品类型：{{item.productType}}</view>
+          <view class="confirm-line">商品属性：{{item.itemAttr}}</view>
+          <view class="confirm-line">商品数量：{{item.quantity}}</view>
+          <view class="confirm-line">商品备注：{{item.remark || '-'}}</view>
+        </view>
+      </scroll-view>
+
+      <button class="confirm-submit" bindtap="confirmSubmit" loading="{{submitting}}" disabled="{{submitting}}">我已确认</button>
+    </view>
+  </view>
+
+  <view class="bottom-nav">
+    <view class="bottom-item" bindtap="goHome">
+      <text>首页</text>
+    </view>
+    <view class="bottom-item active">
+      <text>下单</text>
+    </view>
+    <view class="bottom-item" bindtap="goMine">
+      <text>个人中心</text>
+    </view>
+  </view>
+</view>

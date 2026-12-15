@@ -1,0 +1,31 @@
+<view class="grid">
+  <view class="grid-card">
+    <view class="grid-icon">🏬</view>
+    <view class="grid-text">
+      <view class="grid-title">仓库地址</view>
+      <view class="grid-sub">Warehouse</view>
+    </view>
+  </view>
+  <view class="grid-card">
+    <view class="grid-icon">✈️</view>
+    <view class="grid-text">
+      <view class="grid-title">寄回中国</view>
+      <view class="grid-sub">Import</view>
+    </view>
+  </view>
+  <view class="grid-card">
+    <view class="grid-icon">💬</view>
+    <view class="grid-text">
+      <view class="grid-title">集运评价</view>
+      <view class="grid-sub">Feedback</view>
+    </view>
+  </view>
+  <view class="grid-card">
+    <view class="grid-icon">🎟️</view>
+    <view class="grid-text">
+      <view class="grid-title">分享领券</view>
+      <view class="grid-sub">Coupon</view>
+    </view>
+  </view>
+</view>
+

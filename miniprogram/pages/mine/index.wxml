@@ -1,0 +1,42 @@
+<view class="page">
+  <view class="top-profile">
+    <view class="avatar-wrap" bindtap="doLogin">
+      <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar-placeholder">
+        <text wx:if="{{!openid}}">点击登录</text>
+        <text wx:else>未授权</text>
+      </view>
+    </view>
+    <view class="profile-meta">
+      <view class="profile-nick">{{nickname || '未授权'}}</view>
+      <view class="profile-id">ID: {{openid || '未登录'}}</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{openid}}">
+    <view class="title" style="font-size: 32rpx; margin-bottom: 10rpx;">个人资料</view>
+    <button class="btn" bindtap="goProfileEdit">设置个人资料</button>
+  </view>
+
+  <view class="card">
+    <view class="menu-item" bindtap="goOrderQuery">快递追踪查询</view>
+    <view class="menu-item staff" bindtap="goStaffEntry">后台录入（白名单）</view>
+  </view>
+
+  <view class="card backend-card">
+    <view class="row">后台权限：{{isStaff ? '已开通' : '未开通'}}</view>
+    <button class="btn" wx:if="{{openid}}" bindtap="logout">退出登录</button>
+  </view>
+
+  <view class="bottom-nav">
+    <view class="bottom-item" bindtap="goHome">
+      <text>首页</text>
+    </view>
+    <view class="bottom-item" bindtap="goOrderCreate">
+      <text>下单</text>
+    </view>
+    <view class="bottom-item active">
+      <text>个人中心</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+<view class="group-card">
+  <view class="group-left">
+    <view class="group-icon">🤝</view>
+    <view>
+      <view class="group-title">你来开团</view>
+      <view class="group-sub">拼单一起省更多</view>
+    </view>
+  </view>
+  <view class="group-right">立即参与</view>
+</view>
+

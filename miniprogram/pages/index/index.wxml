@@ -1,0 +1,30 @@
+<view class="page">
+  <!-- 顶部 Banner（可轮播） -->
+  <home-banner banners="{{banners}}" />
+
+  <!-- 公告提示 -->
+  <home-notice />
+
+  <!-- 拼团入口 -->
+  <home-group />
+
+  <!-- 核心操作区：我要下单 / 订单查询 -->
+  <home-primary-actions bind:orderCreate="goOrderCreate" bind:orderQuery="goOrderQuery" />
+
+  <!-- 功能宫格（4个） -->
+  <view class="section-title">功能入口</view>
+  <home-feature-grid />
+
+  <!-- 底部 TabBar（首页 / 下单 / 个人中心） -->
+  <view class="bottom-nav">
+    <view class="bottom-item active">
+      <text>首页</text>
+    </view>
+    <view class="bottom-item" bindtap="goOrderCreate">
+      <text>下单</text>
+    </view>
+    <view class="bottom-item" bindtap="goMine">
+      <text>个人中心</text>
+    </view>
+  </view>
+</view>

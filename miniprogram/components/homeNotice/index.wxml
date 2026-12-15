@@ -1,0 +1,8 @@
+<view class="notice-card">
+  <view class="notice-left">
+    <view class="notice-emoji">🔔</view>
+    <view class="notice-title">公告提示</view>
+  </view>
+  <view class="notice-text">温馨提醒：请输入快递单号即可查询全程轨迹。</view>
+</view>
+

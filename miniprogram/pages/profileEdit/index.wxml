@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="card">
+    <view class="title">编辑个人资料</view>
+    <view class="row">展示昵称</view>
+    <input class="input" placeholder="请输入展示昵称" value="{{nickname}}" bindinput="onNickInput" />
+
+    <view class="row" style="margin-top: 10rpx;">头像</view>
+    <view class="avatar-line">
+      <image wx:if="{{avatarPreview}}" class="avatar" src="{{avatarPreview}}" mode="aspectFill" />
+      <view wx:else class="avatar-empty">未设置</view>
+      <button class="btn-ghost" bindtap="chooseAvatar">选择头像</button>
+    </view>
+
+    <button class="btn" bindtap="save" loading="{{loading}}" disabled="{{loading}}">保存</button>
+  </view>
+</view>

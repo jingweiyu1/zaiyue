@@ -1,0 +1,80 @@
+.actions-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.action-card {
+  border-radius: 18rpx;
+  padding: 24rpx 22rpx;
+  box-shadow: 0 10rpx 26rpx rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+.action-primary {
+  background: linear-gradient(135deg, rgba(43, 208, 122, 0.16) 0%, rgba(22, 119, 255, 0.10) 100%), #ffffff;
+}
+
+.action-secondary {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.action-top {
+  display: flex;
+  align-items: flex-start;
+}
+
+.action-icon {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 18rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  margin-right: 16rpx;
+}
+
+.icon-green {
+  background: rgba(43, 208, 122, 0.18);
+  color: #2bd07a;
+}
+
+.icon-blue {
+  background: rgba(22, 119, 255, 0.14);
+  color: #1677ff;
+}
+
+.action-title {
+  font-size: 34rpx;
+  font-weight: 900;
+  color: #1d2a44;
+  margin-bottom: 8rpx;
+}
+
+.action-sub {
+  font-size: 24rpx;
+  color: rgba(0, 0, 0, 0.55);
+  line-height: 1.4;
+}
+
+.cta-btn {
+  margin-top: 26rpx;
+  height: 68rpx;
+  border-radius: 14rpx;
+  background: linear-gradient(135deg, #2bd07a 0%, #00b578 100%);
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-arrow {
+  margin-left: 12rpx;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+

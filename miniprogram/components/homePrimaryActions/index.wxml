@@ -1,0 +1,25 @@
+<view class="actions-wrap">
+  <view class="action-card action-primary" bindtap="onOrderCreate">
+    <view class="action-top">
+      <view class="action-icon icon-green">✈️</view>
+      <view>
+        <view class="action-title">我要下单</view>
+          <view class="action-sub">申报包裹和订单信息</view>
+      </view>
+    </view>
+      <view class="cta-btn">
+        一键转运
+      </view>
+  </view>
+
+  <view class="action-card action-secondary" bindtap="onOrderQuery">
+    <view class="action-top">
+      <view class="action-icon icon-blue">🔎</view>
+      <view>
+        <view class="action-title">订单查询</view>
+        <view class="action-sub">输入快递单号查看全程轨迹</view>
+      </view>
+    </view>
+  </view>
+</view>
+

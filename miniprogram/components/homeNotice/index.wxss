@@ -1,0 +1,44 @@
+.notice-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 18rpx;
+  padding: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+  box-shadow: 0 10rpx 26rpx rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.notice-left {
+  display: flex;
+  align-items: center;
+}
+
+.notice-emoji {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 16rpx;
+  background: rgba(22, 119, 255, 0.12);
+  color: #1677ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  margin-right: 16rpx;
+}
+
+.notice-title {
+  font-size: 30rpx;
+  font-weight: 800;
+  color: #1d2a44;
+  margin-right: 10rpx;
+}
+
+.notice-text {
+  font-size: 24rpx;
+  color: rgba(0, 0, 0, 0.55);
+  max-width: 380rpx;
+  text-align: right;
+}
+

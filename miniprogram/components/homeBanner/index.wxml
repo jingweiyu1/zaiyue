@@ -1,0 +1,21 @@
+<view class="banner">
+  <swiper class="banner-swiper" indicator-dots autoplay circular interval="3000">
+    <swiper-item
+      wx:for="{{banners}}"
+      wx:for-index="i"
+      wx:key="i"
+    >
+      <view class="banner-slide {{i % 2 === 0 ? 'slide-a' : 'slide-b'}}">
+        <view class="banner-overlay">
+          <view class="banner-title">国际转运</view>
+          <view class="banner-sub">欢迎使用您的全球物流中转服务</view>
+          <view class="banner-chips">
+            <view class="chip">一键下单</view>
+            <view class="chip chip-green">全程追踪</view>
+          </view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+</view>
+

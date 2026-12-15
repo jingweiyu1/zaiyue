@@ -1,0 +1,68 @@
+<view class="page">
+  <view class="search-box">
+    <input
+      class="search-input"
+      placeholder="请输入订单号或物流单号"
+      bindinput="onInput"
+      value="{{keyword}}"
+    />
+    <button
+      class="search-btn"
+      bindtap="searchOrder"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >
+      查询
+    </button>
+  </view>
+
+  <view class="result-card" wx:if="{{result}}">
+    <view class="result-item">快递单号：{{result.trackingNo}}</view>
+    <view class="result-item" wx:if="{{result.orderNo}}">订单号：{{result.orderNo}}</view>
+    <view class="result-item" wx:if="{{result.orderStatusLabel}}">订单状态：{{result.orderStatusLabel}}</view>
+    <view class="result-item">物流状态：{{result.shippingStatus || '暂无'}}</view>
+    <view class="result-item hint" wx:if="{{result.statusHint}}">{{result.statusHint}}</view>
+    <view class="result-item">拼单包裹数：{{result.packageCount || 0}}</view>
+    <view class="result-item">参与用户数：{{result.participantUserIds ? result.participantUserIds.length : 0}}</view>
+    <view class="result-item" wx:if="{{result.logisticsProvider}}">物流公司：{{result.logisticsProvider}}</view>
+    <view class="result-item" wx:if="{{result.logisticsTrackingNo}}">物流单号：{{result.logisticsTrackingNo}}</view>
+    <view class="result-item" wx:if="{{result.shippedAt}}">发货时间：{{result.shippedAt}}</view>
+    <view class="result-item" wx:if="{{result.lastTrackTime}}">最新时间：{{result.lastTrackTime}}</view>
+    <view class="result-item" wx:if="{{result.lastTrackText}}">最新轨迹：{{result.lastTrackText}}</view>
+  </view>
+
+  <view class="segment-card" wx:if="{{result && result.packages && result.packages.length}}">
+    <view class="segment-title">拼单包裹明细</view>
+    <view class="pkg-row pkg-head">
+      <view class="pkg-col">包裹号</view>
+      <view class="pkg-col">用户</view>
+      <view class="pkg-col">状态</view>
+    </view>
+    <view class="pkg-row" wx:for="{{result.packages}}" wx:key="index">
+      <view class="pkg-col">{{item.packageNo || '-'}}</view>
+      <view class="pkg-col">{{item.userId || '-'}}</view>
+      <view class="pkg-col">{{item.packageStatus || '-'}}</view>
+    </view>
+  </view>
+
+  <view class="segment-card" wx:if="{{result && result.orderStatus === 'shipped' && result.tracks && result.tracks.length}}">
+    <view class="segment-title">全程物流轨迹</view>
+    <view class="timeline">
+      <view
+        class="timeline-item"
+        wx:for="{{result.tracks}}"
+        wx:for-item="track"
+        wx:key="index"
+      >
+        <view class="timeline-dot"></view>
+        <view class="timeline-content">
+          <view class="timeline-time">{{track.time}}</view>
+          <view class="timeline-desc">{{track.desc}}</view>
+          <view class="timeline-location" wx:if="{{track.location}}">
+            {{track.location}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

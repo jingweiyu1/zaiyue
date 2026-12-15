@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "国际转运",
+  "usingComponents": {
+    "home-banner": "/components/homeBanner/index",
+    "home-notice": "/components/homeNotice/index",
+    "home-group": "/components/homeGroup/index",
+    "home-primary-actions": "/components/homePrimaryActions/index",
+    "home-feature-grid": "/components/homeFeatureGrid/index"
+  }
+}

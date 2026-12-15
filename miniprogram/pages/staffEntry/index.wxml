@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="card">
+    <view class="title">后台录入包裹</view>
+    <view class="tip">用于补录包裹/物流基础信息</view>
+
+    <input class="input" placeholder="订单号（必填）" value="{{orderNo}}" data-field="orderNo" bindinput="onInput" />
+    <input class="input" placeholder="快递单号（必填）" value="{{trackingNo}}" data-field="trackingNo" bindinput="onInput" />
+    <input class="input" placeholder="物流商编码（选填）" value="{{carrierCode}}" data-field="carrierCode" bindinput="onInput" />
+    <input class="input" placeholder="物流商名称（选填）" value="{{carrierName}}" data-field="carrierName" bindinput="onInput" />
+    <input class="input" placeholder="包裹号（必填）" value="{{packageNo}}" data-field="packageNo" bindinput="onInput" />
+    <input class="input" placeholder="用户ID（必填）" value="{{userId}}" data-field="userId" bindinput="onInput" />
+    <input class="input" placeholder="包裹状态（选填，默认已入库）" value="{{packageStatus}}" data-field="packageStatus" bindinput="onInput" />
+
+    <view class="switch-row">
+      <text>提交后自动注册 17TRACK</text>
+      <switch checked="{{registerTrackNow}}" bindchange="onSwitchChange" />
+    </view>
+
+    <button class="btn" bindtap="submit" loading="{{loading}}" disabled="{{loading}}">提交录入</button>
+  </view>
+
+  <view class="card">
+    <view class="title">订单状态流转</view>
+    <view class="tip">先确认入库，再录入物流并改为已送出</view>
+
+    <input class="input" placeholder="订单号（必填）" value="{{opOrderNo}}" data-field="opOrderNo" bindinput="onOpInput" />
+    <input class="input" placeholder="仓库备注（入库时可填）" value="{{warehouseRemark}}" data-field="warehouseRemark" bindinput="onOpInput" />
+    <button class="btn" bindtap="markInbounded" loading="{{opLoading}}" disabled="{{opLoading}}">确认已入库</button>
+
+    <input class="input" placeholder="物流公司（选填）" value="{{logisticsProvider}}" data-field="logisticsProvider" bindinput="onOpInput" />
+    <input class="input" placeholder="物流单号（发货必填）" value="{{logisticsTrackingNo}}" data-field="logisticsTrackingNo" bindinput="onOpInput" />
+    <input class="input" placeholder="物流备注（选填）" value="{{logisticsRemark}}" data-field="logisticsRemark" bindinput="onOpInput" />
+    <view class="switch-row">
+      <text>送出后自动注册 17TRACK</text>
+      <switch checked="{{shipRegisterTrackNow}}" bindchange="onShipRegisterSwitch" />
+    </view>
+    <button class="btn" bindtap="markShipped" loading="{{opLoading}}" disabled="{{opLoading}}">确认已送出</button>
+  </view>
+</view>
